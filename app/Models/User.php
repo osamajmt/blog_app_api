@@ -6,11 +6,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable,HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -20,6 +21,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'image',
         'password',
     ];
 
@@ -45,4 +47,24 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function comments()
+    {
+        return $this->hasMany(comment::class);
+    }
+    public function posts()
+    {
+        return $this->hasMany(post::class);
+    }
+    public function postsCount() {
+        return $this->hasMany(Post::class)->count();
+    }
+
+    public function commentsCount() {
+        return $this->hasMany(Comment::class)->count();
+    }
+
+    public function likesCount() {
+        return $this->hasMany(Like::class)->count();
+    }
+
 }
